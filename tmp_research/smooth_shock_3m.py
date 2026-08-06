@@ -33,4 +33,4 @@ base.download = download_three_months
 if __name__ == "__main__":
     raise SystemExit(base.main())
 
-# Control commit to trigger the registered GitHub Actions workflow.
+# Trigger commit after the workflow branch filter was updated.
