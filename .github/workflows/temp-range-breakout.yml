@@ -1,17 +1,11 @@
 name: Temporary narrow-range breakout test
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - tmp_range_breakout_trigger.txt
-      - .github/workflows/temp-range-breakout.yml
-  pull_request:
-    branches:
-      - main
-    paths:
-      - tmp_range_breakout_pr_trigger.txt
+  workflow_run:
+    workflows:
+      - Temporary Binance smooth-shock 3-month screen
+    types:
+      - completed
   workflow_dispatch:
 
 permissions:
@@ -23,12 +17,14 @@ concurrency:
 
 jobs:
   backtest:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 1
           sparse-checkout: |
             .github/workflows/temp-range-breakout.yml
