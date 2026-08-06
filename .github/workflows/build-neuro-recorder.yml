@@ -1,9 +1,9 @@
-name: Temporary narrow-range breakout test
+name: Narrow-range breakout backtest
 
 on:
   push:
     branches:
-      - temp/range-breakout-test
+      - run/range-breakout-20260806
     paths:
       - tmp_research/range_breakout_test.py
       - tmp_research/range_breakout_trigger.txt
@@ -12,10 +12,6 @@ on:
 
 permissions:
   contents: read
-
-concurrency:
-  group: temporary-range-breakout-test
-  cancel-in-progress: true
 
 jobs:
   backtest:
