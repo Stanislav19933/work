@@ -1,0 +1,64 @@
+name: Temporary narrow-range breakout test
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - tmp_range_breakout_trigger.txt
+      - .github/workflows/temp-range-breakout.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: temporary-main-range-breakout
+  cancel-in-progress: true
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/workflows/temp-range-breakout.yml
+          sparse-checkout-cone-mode: false
+
+      - name: Fetch fixed test script
+        run: |
+          mkdir -p tmp_research
+          curl -fL --retry 3 \
+            https://raw.githubusercontent.com/Stanislav19933/work/temp/range-breakout-test/tmp_research/range_breakout_test.py \
+            -o tmp_research/range_breakout_test.py
+          test -s tmp_research/range_breakout_test.py
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pandas numpy requests
+
+      - name: Run backtest
+        run: python tmp_research/range_breakout_test.py
+
+      - name: Publish report
+        if: always()
+        run: |
+          if [ -f results/report.md ]; then
+            cat results/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: narrow-range-breakout-may-july-2026
+          path: results
+          if-no-files-found: warn
+          retention-days: 7
