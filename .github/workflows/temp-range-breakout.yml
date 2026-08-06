@@ -1,24 +1,19 @@
 name: Temporary narrow-range breakout test
 
 on:
-  workflow_run:
-    workflows:
-      - Temporary Binance smooth-shock 3-month screen
-      - Temporary Binance smooth-shock screen
-    types:
-      - completed
+  schedule:
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: temporary-main-range-breakout
+  group: temporary-main-range-breakout-scheduled
   cancel-in-progress: true
 
 jobs:
   backtest:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
