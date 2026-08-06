@@ -3,7 +3,7 @@ name: Temporary Binance smooth-shock 3-month screen
 on:
   push:
     branches:
-      - temp/smooth-shock-binance-3m
+      - temp/smooth-shock-binance-run
     paths:
       - tmp_research/smooth_shock_run.py
       - tmp_research/smooth_shock_3m.py
