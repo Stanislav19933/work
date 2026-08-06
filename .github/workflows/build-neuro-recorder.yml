@@ -6,6 +6,7 @@ on:
       - temp/range-breakout-test
     paths:
       - tmp_research/range_breakout_test.py
+      - tmp_research/range_breakout_trigger.txt
       - .github/workflows/build-neuro-recorder.yml
   workflow_dispatch:
 
