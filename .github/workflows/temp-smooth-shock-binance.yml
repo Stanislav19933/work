@@ -1,11 +1,12 @@
-name: Temporary Binance smooth-shock screen
+name: Temporary Binance smooth-shock 3-month screen
 
 on:
   push:
     branches:
-      - temp/smooth-shock-binance-run
+      - temp/smooth-shock-binance-3m
     paths:
       - tmp_research/smooth_shock_run.py
+      - tmp_research/smooth_shock_3m.py
       - .github/workflows/temp-smooth-shock-binance.yml
   workflow_dispatch:
 
@@ -13,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: temporary-smooth-shock-binance
+  group: temporary-smooth-shock-binance-3m
   cancel-in-progress: true
 
 jobs:
@@ -22,12 +23,13 @@ jobs:
     timeout-minutes: 90
 
     steps:
-      - name: Check out temporary research file only
+      - name: Check out temporary research files only
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
           sparse-checkout: |
             tmp_research/smooth_shock_run.py
+            tmp_research/smooth_shock_3m.py
           sparse-checkout-cone-mode: false
 
       - name: Set up Python
@@ -41,21 +43,22 @@ jobs:
       - name: Fix report column access
         run: sed -i 's/summary\.sample/summary["sample"]/g' tmp_research/smooth_shock_run.py
 
-      - name: Run Binance strategy screen
-        run: python tmp_research/smooth_shock_run.py
+      - name: Run three-month Binance strategy screen
+        working-directory: tmp_research
+        run: python smooth_shock_3m.py
 
       - name: Publish report in run summary
         if: always()
         run: |
-          if [ -f results/report.md ]; then
-            cat results/report.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -f tmp_research/results/report.md ]; then
+            cat tmp_research/results/report.md >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Upload complete results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: smooth-shock-july-2026
-          path: results
+          name: smooth-shock-may-july-2026
+          path: tmp_research/results
           if-no-files-found: warn
           retention-days: 7
