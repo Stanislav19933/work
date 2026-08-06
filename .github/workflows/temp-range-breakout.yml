@@ -7,6 +7,11 @@ on:
     paths:
       - tmp_range_breakout_trigger.txt
       - .github/workflows/temp-range-breakout.yml
+  pull_request:
+    branches:
+      - main
+    paths:
+      - tmp_range_breakout_pr_trigger.txt
   workflow_dispatch:
 
 permissions:
