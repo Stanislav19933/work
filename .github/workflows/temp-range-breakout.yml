@@ -4,6 +4,7 @@ on:
   workflow_run:
     workflows:
       - Temporary Binance smooth-shock 3-month screen
+      - Temporary Binance smooth-shock screen
     types:
       - completed
   workflow_dispatch:
