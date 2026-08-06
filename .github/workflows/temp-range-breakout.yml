@@ -1,20 +1,19 @@
 name: Temporary narrow-range breakout test
 
 on:
-  issues:
-    types: [opened]
+  schedule:
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: temporary-main-range-breakout-issue-trigger
+  group: temporary-main-range-breakout-scheduled
   cancel-in-progress: true
 
 jobs:
   backtest:
-    if: ${{ github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, '[RUN] Narrow range breakout') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
