@@ -1,1 +1,2 @@
 start fixed narrow-range breakout test
+workflow registered; execute now
